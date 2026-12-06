@@ -1,0 +1,316 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Chaos Mod</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+  /* Layout: one centered column. Hero with the logo and download, then a timeline that shows the mod's rhythm, event counts, commands, install steps. */
+  :root {
+    --bg: #150726;
+    --surface: #22103a;
+    --fg: #f4ecff;
+    --muted: #b7a6d4;
+    --line: #3a2560;
+    --accent: #ffc83a;
+    --accent-text: #ffc83a;
+    --accent-ink: #1a0630;
+    --hot: #ff6a3d;
+    --hero-a: #3b1266;
+    --hero-b: #7a1a3a;
+    --font-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #f7f3fc;
+      --surface: #ffffff;
+      --fg: #1d0b33;
+      --muted: #5e4a7e;
+      --line: #dccfee;
+      --accent: #ffb81f;
+      --accent-text: #b4410a;
+      --accent-ink: #1a0630;
+      --hot: #d9480f;
+      --hero-a: #efe3ff;
+      --hero-b: #ffd9c9;
+      color-scheme: light;
+    }
+  }
+  :root[data-theme="light"] {
+    --bg: #f7f3fc;
+    --surface: #ffffff;
+    --fg: #1d0b33;
+    --muted: #5e4a7e;
+    --line: #dccfee;
+    --accent: #ffb81f;
+    --accent-text: #b4410a;
+    --accent-ink: #1a0630;
+    --hot: #d9480f;
+    --hero-a: #efe3ff;
+    --hero-b: #ffd9c9;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; line-height: 1.12; }
+  p { margin: 0; }
+  a { color: var(--accent-text); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+  .wrap {
+    max-width: 920px;
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+
+  /* hero */
+  .hero {
+    background: linear-gradient(150deg, var(--hero-a), var(--hero-b));
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 40px);
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  .logo { width: 200px; height: 200px; display: block; border-radius: 40px; box-shadow: 0 18px 50px rgba(20, 5, 40, 0.45); }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: 10px;
+  }
+  h1 { font-size: clamp(2.6rem, 8vw, 4.6rem); letter-spacing: -0.02em; font-weight: 700; }
+  .lede { font-size: 1.15rem; max-width: 46ch; margin-top: 16px; color: var(--fg); }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--accent); color: var(--accent-ink);
+    font-family: var(--font-display); font-weight: 700; font-size: 1.1rem;
+    padding: 14px 26px; border-radius: 12px; text-decoration: none;
+    border: 0; cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
+  .meta { font-size: 0.92rem; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .chip {
+    font-family: var(--font-mono); font-size: 12.5px;
+    padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px;
+    background: var(--surface); color: var(--fg);
+  }
+
+  /* sections */
+  section { padding-block: 56px 8px; }
+  h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-bottom: 8px; }
+  .sub { color: var(--muted); max-width: 60ch; margin-bottom: 28px; }
+
+  /* timeline */
+  .timeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0; }
+  .seg { height: 44px; border-top: 2px solid var(--line); border-bottom: 2px solid var(--line); position: relative; }
+  .seg.calm { grid-column: span 2; background: var(--surface); border-left: 2px solid var(--line); border-radius: 10px 0 0 10px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--muted); }
+  .seg.hit { background: var(--surface); }
+  .seg.hit:last-child { border-right: 2px solid var(--line); border-radius: 0 10px 10px 0; }
+  .seg.hit::after {
+    content: ""; position: absolute; right: -9px; top: 50%; width: 18px; height: 26px; transform: translateY(-50%);
+    background: var(--accent);
+    clip-path: polygon(62% 0, 0 56%, 40% 56%, 24% 100%, 100% 40%, 58% 40%);
+    z-index: 2;
+  }
+  .ticks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); margin-top: 10px; font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .ticks span:nth-child(n+2) { text-align: right; }
+  .ticks span:first-child { text-align: left; }
+  .tl-note { margin-top: 16px; font-size: 0.95rem; color: var(--muted); }
+
+  /* categories */
+  .cats { display: grid; gap: 14px; }
+  .cat { display: grid; grid-template-columns: 150px minmax(0, 1fr) 40px; gap: 14px; align-items: center; }
+  .cat b { font-family: var(--font-display); font-weight: 500; }
+  .bar { height: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--hot)); }
+  .cat em { font-family: var(--font-mono); font-style: normal; text-align: right; }
+  .cat small { grid-column: 2 / 4; color: var(--muted); font-size: 0.88rem; margin-top: -8px; }
+  .total { margin-top: 22px; font-family: var(--font-display); font-size: 1.1rem; }
+  .total b { color: var(--accent-text); }
+
+  /* commands */
+  .cmds { display: grid; gap: 10px; }
+  .cmd { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .cmd code { font-family: var(--font-mono); font-size: 14px; color: var(--accent-text); }
+  .cmd span { color: var(--muted); font-size: 0.95rem; min-width: 0; }
+  .copy { font: inherit; font-size: 13px; background: transparent; color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; cursor: pointer; }
+  .copy:hover { border-color: var(--accent); }
+
+  /* install */
+  ol.steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: s; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 14px; align-items: start; }
+  ol.steps li::before { content: counter(s); font-family: var(--font-mono); background: var(--accent); color: var(--accent-ink); width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; }
+  ol.steps li div { padding-top: 4px; min-width: 0; }
+  code.i { font-family: var(--font-mono); font-size: 0.9em; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; overflow-wrap: anywhere; }
+
+  .warn { margin-top: 24px; padding: 14px 16px; border: 1px solid var(--hot); border-radius: 12px; background: var(--surface); font-size: 0.95rem; }
+
+  footer { margin-top: 64px; padding-block: 28px calc(28px + 8px); border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+
+  @media (max-width: 640px) {
+    .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .logo { width: 140px; height: 140px; border-radius: 30px; }
+    .cat { grid-template-columns: minmax(0, 1fr) 40px; }
+    .cat b { grid-column: 1 / 2; }
+    .cat em { grid-column: 2; grid-row: 1; }
+    .cat .bar { grid-column: 1 / 3; }
+    .cat small { grid-column: 1 / 3; margin-top: 0; }
+    .cmd { grid-template-columns: minmax(0, 1fr) auto; }
+    .cmd span { grid-column: 1 / 3; grid-row: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+
+<header class="hero">
+  <div class="wrap">
+    <svg class="logo" viewBox="0 0 512 512" role="img" aria-label="Логотип Chaos Mod: молния в кольце таймера">
+      <defs>
+        <linearGradient id="lbg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b0a4a"/><stop offset="0.55" stop-color="#4a1470"/><stop offset="1" stop-color="#8a1c3c"/></linearGradient>
+        <linearGradient id="lbolt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7a8"/><stop offset="0.5" stop-color="#ffd23a"/><stop offset="1" stop-color="#ff8a1c"/></linearGradient>
+        <radialGradient id="lglow" cx="0.5" cy="0.45" r="0.5"><stop offset="0" stop-color="#ffb347" stop-opacity="0.55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="512" height="512" rx="72" fill="url(#lbg)"/>
+      <circle cx="256" cy="230" r="210" fill="url(#lglow)"/>
+      <circle cx="256" cy="230" r="150" fill="none" stroke="#1a0630" stroke-width="26"/>
+      <circle cx="256" cy="230" r="150" fill="none" stroke="#ff7a1c" stroke-width="14" stroke-dasharray="705 940" transform="rotate(-90 256 230)"/>
+      <g stroke="#ffe9c4" stroke-width="6" stroke-linecap="square"><line x1="256" y1="62" x2="256" y2="82"/><line x1="256" y1="378" x2="256" y2="398"/><line x1="88" y1="230" x2="108" y2="230"/><line x1="404" y1="230" x2="424" y2="230"/></g>
+      <polygon points="290,100 196,246 252,246 222,360 328,200 268,200" fill="#1a0630" transform="translate(8 8)" opacity="0.5"/>
+      <polygon points="290,100 196,246 252,246 222,360 328,200 268,200" fill="url(#lbolt)" stroke="#fff3c4" stroke-width="5"/>
+      <g fill="#ffd23a"><rect x="70" y="92" width="18" height="18"/><rect x="428" y="120" width="14" height="14"/><rect x="52" y="300" width="12" height="12"/><rect x="452" y="280" width="20" height="20"/></g>
+      <g fill="#ff5a3c"><rect x="108" y="58" width="12" height="12"/><rect x="400" y="66" width="18" height="18"/><rect x="84" y="360" width="16" height="16"/><rect x="418" y="360" width="12" height="12"/></g>
+      <g fill="#c58bff"><rect x="140" y="400" width="10" height="10"/><rect x="360" y="404" width="14" height="14"/><rect x="30" y="200" width="10" height="10"/><rect x="474" y="190" width="10" height="10"/></g>
+      <text x="256" y="462" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-weight="900" font-size="64" letter-spacing="8" fill="#1a0630" transform="translate(3 3)">CHAOS</text>
+      <text x="256" y="462" text-anchor="middle" font-family="Arial Black, Impact, Arial, sans-serif" font-weight="900" font-size="64" letter-spacing="8" fill="#fff3c4">CHAOS</text>
+    </svg>
+    <div>
+      <p class="eyebrow">Мод для Minecraft · Fabric</p>
+      <h1>Chaos Mod</h1>
+      <p class="lede">Первую минуту в мире тихо. Потом каждые 30 секунд с каждым игроком случается что-нибудь случайное: от молнии до Вардена.</p>
+      <div class="cta-row">
+        <a class="btn" id="dl" href="#" target="_blank" rel="noopener">Скачать v1.0.1</a>
+        <span class="meta" id="dlmeta">chaosmode-1.0.1.jar</span>
+      </div>
+      <div class="chips">
+        <span class="chip">Minecraft 1.21.11</span>
+        <span class="chip">Fabric Loader</span>
+        <span class="chip">Fabric API</span>
+        <span class="chip">Java 21+</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section>
+    <h2>Как идёт игра</h2>
+    <p class="sub">Таймер начинается, когда на сервере есть хотя бы один игрок. За 3 секунды до каждого события над хотбаром идёт отсчёт.</p>
+    <div class="timeline" role="img" aria-label="Первая минута без событий, затем событие каждые 30 секунд">
+      <div class="seg calm">тишина</div>
+      <div class="seg hit"></div>
+      <div class="seg hit"></div>
+      <div class="seg hit"></div>
+      <div class="seg hit"></div>
+    </div>
+    <div class="ticks"><span>0:00</span><span>0:30</span><span>1:00</span><span>1:30</span><span>2:00</span><span>2:30</span></div>
+    <p class="tl-note">Молнии на шкале: события. Первое срабатывает на 1:00, дальше шаг 30 секунд.</p>
+  </section>
+
+  <section>
+    <h2>Что может случиться</h2>
+    <p class="sub">Событие выбирается случайно и отдельно для каждого игрока.</p>
+    <div class="cats">
+      <div class="cat"><b>Мобы вокруг</b><div class="bar"><i style="width:100%"></i></div><em>46</em><small>Зомби-орда, пауки, Варден, куриный дождь, панды</small></div>
+      <div class="cat"><b>Предметы под ноги</b><div class="bar"><i style="width:83%"></i></div><em>38</em><small>Алмазы, тотем, ведро лавы, незеритовый слиток</small></div>
+      <div class="cat"><b>Эффекты</b><div class="bar"><i style="width:63%"></i></div><em>29</em><small>Супер-скорость, левитация, тьма, яд, мега-прыжок</small></div>
+      <div class="cat"><b>Прочее</b><div class="bar"><i style="width:50%"></i></div><em>23</em><small>Молния, дождь из TNT, обмен местами, падение с высоты, хотбар вперемешку</small></div>
+      <div class="cat"><b>Блоки</b><div class="bar"><i style="width:22%"></i></div><em>10</em><small>Лава сверху, паутина, лёд и магма под ногами</small></div>
+    </div>
+    <p class="total">Всего <b>146</b> событий</p>
+  </section>
+
+  <section>
+    <h2>Команды</h2>
+    <p class="sub">Работают в игре и в консоли сервера.</p>
+    <div class="cmds">
+      <div class="cmd"><code>/chaos start</code><span>Включает хаос</span><button class="copy" data-copy="/chaos start">Копировать</button></div>
+      <div class="cmd"><code>/chaos stop</code><span>Выключает хаос</span><button class="copy" data-copy="/chaos stop">Копировать</button></div>
+      <div class="cmd"><code>/chaos reset</code><span>Сбрасывает таймер: снова минута тишины</span><button class="copy" data-copy="/chaos reset">Копировать</button></div>
+      <div class="cmd"><code>/chaos now</code><span>Запускает событие сразу, удобно для проверки</span><button class="copy" data-copy="/chaos now">Копировать</button></div>
+      <div class="cmd"><code>/chaos status</code><span>Показывает, сколько секунд осталось до следующего события</span><button class="copy" data-copy="/chaos status">Копировать</button></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Установка</h2>
+    <p class="sub">Подходит для клиента и для сервера.</p>
+    <ol class="steps">
+      <li><div>Установи <b>Fabric Loader</b> для Minecraft 1.21.11 с сайта fabricmc.net и один раз запусти игру через профиль Fabric.</div></li>
+      <li><div>Скачай <b>Fabric API</b> для 1.21.11 (Modrinth или CurseForge).</div></li>
+      <li><div>Положи <code class="i">fabric-api-….jar</code> и <code class="i">chaosmode-1.0.1.jar</code> в папку <code class="i">%appdata%\.minecraft\mods</code>. На сервере это папка <code class="i">mods</code> рядом с <code class="i">server.jar</code>.</div></li>
+      <li><div>Запусти игру через профиль Fabric 1.21.11 и создай мир.</div></li>
+    </ol>
+    <p class="warn">Хаос ломает постройки и убивает игроков: лава, TNT, криперы и Варден настоящие. Для первого знакомства создай отдельный мир и сделай копию основного.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Chaos Mod 1.0.1 · для Minecraft 1.21.11 на Fabric. Не связан с Mojang и Microsoft.</div>
+</footer>
+
+<script>
+  // Вставь сюда ссылку на страницу мода (CurseForge или Modrinth), когда мод будет загружен.
+  var DOWNLOAD_URL = "";
+
+  (function () {
+    var btn = document.getElementById("dl");
+    var meta = document.getElementById("dlmeta");
+    if (DOWNLOAD_URL) {
+      btn.href = DOWNLOAD_URL;
+    } else {
+      btn.setAttribute("aria-disabled", "true");
+      btn.removeAttribute("target");
+      btn.addEventListener("click", function (e) { e.preventDefault(); });
+      meta.textContent = "Ссылка появится после загрузки на CurseForge";
+    }
+
+    var buttons = document.querySelectorAll(".copy");
+    buttons.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var text = b.getAttribute("data-copy");
+        var done = function () {
+          var old = b.textContent;
+          b.textContent = "Скопировано";
+          setTimeout(function () { b.textContent = old; }, 1400);
+        };
+        try {
+          navigator.clipboard.writeText(text).then(done, function () {});
+        } catch (err) { /* буфер недоступен */ }
+      });
+    });
+  })();
+</script>
+
+</body></html>
